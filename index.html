@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CENTRAL DE ESTUDOS — 18 Provas</title>
+  <style>
+    :root {
+      --navy-900: #0b192c;
+      --navy-800: #112642;
+      --navy-700: #1a365d;
+      --navy-600: #26497a;
+      --cyan-600: #0891b2;
+      --cyan-500: #06b6d4;
+      --cyan-100: #cffafe;
+      --cyan-50: #ecfeff;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-900: #0f172a;
+      --text-600: #475569;
+      --text-400: #94a3b8;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+      --shadow-md: 0 8px 24px rgba(11,25,44,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-900);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--navy-900);
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-600);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-600);
+      font-weight: 600;
+    }
+    .pill-stat strong { color: var(--navy-900); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--navy-900); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-700); }
+    .btn-cyan { background: var(--cyan-600); color: #fff; }
+    .btn-cyan:hover:not(:disabled) { background: #0e7490; }
+    .btn-outline { background: var(--surface); color: var(--navy-900); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--navy-700); background: #f8fafc; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn-lg { padding: 13px 22px; font-size: 0.96rem; }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .hidden { display: none !important; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 1rem; }
+    .hero-metrics { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-metric {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 12px 18px;
+      border-radius: 12px;
+      min-width: 125px;
+    }
+    .hero-metric .val { font-size: 1.35rem; font-weight: 800; color: #38bdf8; }
+    .hero-metric .lbl { font-size: 0.76rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Grid 18 Cards */
+    .grid-provas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .prova-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .prova-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--cyan-600);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge-code {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--navy-900);
+      color: #fff;
+    }
+    .badge-type {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--cyan-50);
+      color: var(--cyan-600);
+      border: 1px solid var(--cyan-100);
+    }
+    .badge-type.ppt {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: #fed7aa;
+    }
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.35;
+      min-height: 2.7em;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-600);
+    }
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-700), var(--cyan-500));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .card-tags {
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.78rem;
+      color: var(--text-600);
+      font-weight: 600;
+    }
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+    }
+
+    /* Prova Detail View */
+    .detail-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .detail-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-600);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+    }
+
+    /* Viewer Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .pdf-toolbar {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .page-input {
+      width: 58px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .pdf-info-bar {
+      padding: 10px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-600);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .code-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--navy-900);
+      font-weight: 600;
+    }
+    .pdf-frame-wrap {
+      width: 100%;
+      height: 74vh;
+      min-height: 520px;
+      background: #e2e8f0;
+      position: relative;
+      overflow: auto;
+    }
+    .pdf-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      transform-origin: top left;
+      background: #fff;
+    }
+    .ppt-notice {
+      padding: 48px 28px;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .ppt-notice h3 { font-size: 1.25rem; color: var(--navy-900); margin-bottom: 10px; }
+    .ppt-notice p { color: var(--text-600); margin-bottom: 20px; font-size: 0.94rem; }
+    .ppt-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-counter { font-size: 0.86rem; font-weight: 800; letter-spacing: 0.04em; color: var(--cyan-600); }
+    .score-badges { display: flex; gap: 10px; }
+    .score-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .score-badge.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .score-badge.err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 11px; margin-bottom: 22px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-900);
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--cyan-600); background: #f8fafc; }
+    .option-btn.selected { border-color: var(--navy-900); background: #eff6ff; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-letter { background: var(--navy-900); color: #fff; }
+    .option-btn.correct .opt-letter { background: var(--success); color: #fff; }
+    .option-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+    .feedback-box {
+      padding: 15px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+    .feedback-box.ok { background: var(--success-bg); border: 1px solid var(--success-border); color: #065f46; }
+    .feedback-box.err { background: var(--danger-bg); border: 1px solid var(--danger-border); color: #991b1b; }
+    .feedback-title { font-weight: 800; margin-bottom: 4px; }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Map Sidebar */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-title { font-size: 0.88rem; font-weight: 800; color: var(--navy-900); margin-bottom: 12px; }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .map-item {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-600);
+      cursor: pointer;
+    }
+    .map-item.current { border: 2px solid var(--navy-900); color: var(--navy-900); }
+    .map-item.ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .map-item.err { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+    /* Result & Review */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+    .result-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+    .result-box .big { font-size: 1.75rem; font-weight: 800; color: var(--navy-900); }
+    .result-box .sub { font-size: 0.8rem; color: var(--text-600); text-transform: uppercase; font-weight: 700; }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .review-item.ok { border-left: 4px solid var(--success); }
+    .review-item.err { border-left: 4px solid var(--danger); }
+
+    /* Empty Quiz / JSON Import */
+    .import-box {
+      padding: 28px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .import-textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      margin: 12px 0;
+    }
+
+    /* Admin Panel */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .admin-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-kpi .kpi-val { font-size: 1.6rem; font-weight: 800; color: var(--navy-900); margin: 6px 0; }
+    .admin-kpi .kpi-lbl { font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: var(--text-600); }
+    .admin-kpi .kpi-note { font-size: 0.78rem; color: var(--text-400); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal h3 { margin-bottom: 10px; color: var(--navy-900); }
+    .modal p { color: var(--text-600); font-size: 0.92rem; margin-bottom: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navegarInicio()">
+        <div class="brand-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">CENTRAL DE ESTUDOS</div>
+          <div class="brand-sub">18 Provas — 720 Questões</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill-stat">
+          Progresso local: <strong id="globalProgressText">0 / 720</strong>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="abrirAdmin()">Painel Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW: HOME -->
+    <section id="viewHome">
+      <div class="hero">
+        <div>
+          <h1>CENTRAL DE ESTUDOS</h1>
+          <p>Escolha sua prova e comece a estudar.</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <div class="val">18</div>
+            <div class="lbl">Provas</div>
+          </div>
+          <div class="hero-metric">
+            <div class="val" id="heroRespondidas">0</div>
+            <div class="lbl">Respondidas</div>
+          </div>
+          <div class="hero-metric">
+            <div class="val" id="heroAproveitamento">0%</div>
+            <div class="lbl">Aproveitamento</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-provas" id="gridProvas"></div>
+    </section>
+
+    <!-- VIEW: PROVA INDIVIDUAL -->
+    <section id="viewProva" class="hidden">
+      <div class="detail-header">
+        <div>
+          <button class="btn btn-outline btn-sm" onclick="navegarInicio()" style="margin-bottom:10px;">← Voltar às 18 Provas</button>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="badge-code" id="detalheCodigo">PROVA 01</span>
+            <h2 id="detalheTitulo" style="font-size:1.25rem;color:var(--navy-900);"></h2>
+          </div>
+        </div>
+        <div class="detail-tabs">
+          <button class="tab-btn active" id="tabBtnPdf" onclick="trocarAba('pdf')">Acessar Material</button>
+          <button class="tab-btn" id="tabBtnQuiz" onclick="trocarAba('quiz')">Responder Quiz (40)</button>
+        </div>
+      </div>
+
+      <!-- ABA A: PDF / MATERIAL -->
+      <div id="abaPdf" class="panel">
+        <div class="pdf-toolbar">
+          <div class="toolbar-group" id="pdfNavGroup">
+            <button class="btn btn-outline btn-sm" onclick="mudarPaginaPdf(-1)">‹ Anterior</button>
+            <input type="number" id="pdfPageInput" class="page-input" value="1" min="1" onchange="irParaPaginaPdf(this.value)" />
+            <button class="btn btn-outline btn-sm" onclick="mudarPaginaPdf(1)">Próxima ›</button>
+          </div>
+          <div class="toolbar-group" id="pdfZoomGroup">
+            <button class="btn btn-outline btn-sm" onclick="ajustarZoom(-15)">−</button>
+            <span id="pdfZoomLabel" style="font-size:0.85rem;font-weight:700;min-width:44px;text-align:center;">100%</span>
+            <button class="btn btn-outline btn-sm" onclick="ajustarZoom(15)">+</button>
+            <button class="btn btn-outline btn-sm" onclick="resetarZoom()">Resetar</button>
+          </div>
+          <div class="toolbar-group">
+            <label class="btn btn-cyan btn-sm" style="cursor:pointer;">
+              Carregar PDF do Computador
+              <input type="file" id="localPdfInput" accept="application/pdf" style="display:none;" onchange="carregarPdfLocal(event)" />
+            </label>
+            <a id="btnAbrirAba" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Abrir em nova aba</a>
+            <a id="btnBaixarPdf" class="btn btn-primary btn-sm" download>Baixar Arquivo</a>
+          </div>
+        </div>
+        <div class="pdf-info-bar">
+          <div>Arquivo configurado na pasta: <span class="code-chip" id="pdfPathLabel"></span></div>
+          <div id="pdfStatusBadge" style="font-weight:700;color:var(--cyan-600);"></div>
+        </div>
+        <div class="pdf-frame-wrap" id="pdfFrameWrap"></div>
+      </div>
+
+      <!-- ABA B: QUIZ -->
+      <div id="abaQuiz" class="hidden"></div>
+    </section>
+
+    <!-- VIEW: ADMIN -->
+    <section id="viewAdmin" class="hidden">
+      <div class="detail-header">
+        <div>
+          <button class="btn btn-outline btn-sm" onclick="navegarInicio()" style="margin-bottom:8px;">← Voltar</button>
+          <h2 style="font-size:1.3rem;color:var(--navy-900);">Painel Administrativo (Demonstrativo Local)</h2>
+          <p style="font-size:0.86rem;color:var(--text-600);">Métricas globais de visitantes exigem integração futura com backend/analytics; métricas de estudo abaixo refletem o LocalStorage deste navegador.</p>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="confirmarLimparTudo()">Limpar Progresso Local</button>
+      </div>
+
+      <div class="admin-grid">
+        <div class="admin-kpi">
+          <div class="kpi-lbl">Visitantes (Global)</div>
+          <div class="kpi-val">—</div>
+          <div class="kpi-note">Aguardando integração com Analytics / Backend</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="kpi-lbl">Usuários Ativos Estimados</div>
+          <div class="kpi-val">—</div>
+          <div class="kpi-note">Sem telemetria remota nesta versão local</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="kpi-lbl">Questões Respondidas (Local)</div>
+          <div class="kpi-val" id="adminTotalResp">0</div>
+          <div class="kpi-note">Computado no LocalStorage deste navegador</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="kpi-lbl">Provas Acessadas (Local)</div>
+          <div class="kpi-val" id="adminProvasAcessadas">0 / 18</div>
+          <div class="kpi-note">Baseado nos registros de abertura local</div>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:22px;margin-bottom:20px;">
+        <h3 style="margin-bottom:12px;color:var(--navy-900);">Importar Banco de Questões (JSON) para qualquer Prova</h3>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+          <label for="adminProvaSelect" style="font-weight:700;font-size:0.88rem;">Selecionar Prova:</label>
+          <select id="adminProvaSelect" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);font-size:0.88rem;"></select>
+        </div>
+        <textarea id="adminJsonInput" class="import-textarea" placeholder='Cole aqui o array JSON com as 40 questões: [{"numero":1,"enunciado":"...","alternativas":{"A":"...","B":"...","C":"...","D":"..."},"gabarito":"A","explicacao":"..."}]'></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="importarJsonAdmin()">Salvar Questões no Navegador</button>
+          <span id="adminImportMsg" style="font-size:0.85rem;font-weight:600;align-self:center;"></span>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:22px;">
+        <h3 style="margin-bottom:12px;color:var(--navy-900);">Desempenho por Prova (LocalStorage)</h3>
+        <div id="adminTabelaProvas" style="overflow-x:auto;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="modalTitle">Confirmar</h3>
+      <p id="modalMsg"></p>
+      <div id="modalExtra"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="fecharModal()">Cancelar</button>
+        <button class="btn btn-primary btn-sm" id="modalConfirmBtn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DADOS DAS 18 PROVAS (COM NOMES PADRONIZADOS prova01..prova18)
+    // =========================================================================
+    const PROVAS_CONFIG = [
+  {
+    "id": 1,
+    "codigo": "PROVA 01",
+    "titulo": "ICA 125-9 — Uso Proporcional da Força e Regras de Engajamento",
+    "pdfPath": "prova01.pdf",
+    "fileType": "pdf",
+    "totalQuestoes": 40,
+    "questoes": [
+      {
+        "numero": 1,
+        "enunciado": "De acordo com a Portaria COMPREP nº 2.389/SPOG-50, de 14 de novembro de 2024, que aprova a edição da ICA 125-9, em qual data exata essa Portaria determinou sua entrada em vigor?",
+        "alternativas": {
+          "A": "Na data de sua publicação no Boletim do Comando da Aeronáutica, em 14 de novembro de 2024.",
+          "B": "No dia 1º de dezembro de 2024, conforme determinação expressa constante em seu Art. 2º.",
+          "C": "No dia 1º de janeiro de 2025, coincidindo com o início do ano de instrução do COMPREP.",
+          "D": "Trinta dias após a publicação no Boletim do Comando da Aeronáutica, em 14 de dezembro de 2024."
+        },
+        "gabarito": "B",
+        "explicacao": "A Portaria COMPREP nº 2.389/SPOG-50, de 14 de novembro de 2024, determina expressamente em seu Art. 2º que entra em vigor em 1º de dezembro de 2024."
+      },
+      {
+        "numero": 2,
+        "enunciado": "Segundo o Art. 3º da ICA 125-9, a qual órgão específico compete a revisão e a atualização dessa Instrução no âmbito do Comando da Aeronáutica?",
+        "alternativas": {
+          "A": "À Divisão de Doutrina de Operações Terrestre (DDOT) da Subchefia de Preparo de Operações Terrestres (SPOT) do COMPREP.",
+          "B": "À Seção de Legislação Operacional (SLOP) da Subchefia de Doutrina e Planejamento (SDPL) do COMAE.",
+          "C": "À Divisão de Segurança Orgânica (DSOG) da Subchefia de Operações Terrestres (SCOT) do EMAER.",
+          "D": "À Comissão de Segurança Orgânica e Defesa (CSOD) subordinada diretamente ao Gabinete do COMPREP."
+        },
+        "gabarito": "A",
+        "explicacao": "Conforme o Art. 3º, a revisão e atualização são de responsabilidade da DDOT (Divisão de Doutrina de Operações Terrestre) da SPOT do COMPREP."
+      },
+      {
+        "numero": 3,
+        "enunciado": "Conforme o Art. 5º da ICA 125-9, de qual autoridade o militar na atividade de Segurança e Defesa (SEGDEF) recebe autorização para fazer uso da força, e em nome de quem ele age ao empregá-la?",
+        "alternativas": {
+          "A": "Recebe autorização do Oficial de Dia de serviço e age em nome do GSD e do Comando de Preparo.",
+          "B": "Recebe autorização do Comandante do COMPREP e age em nome do SISDE e do Ministério da Defesa.",
+          "C": "Recebe autorização do seu Comandante de OM e age em nome deste e da Força Aérea Brasileira.",
+          "D": "Recebe autorização da CSOD da Guarnição e age em nome da OM e do Comando de Operações Aeroespaciais."
+        },
+        "gabarito": "C",
+        "explicacao": "Art. 5º: O militar na atividade de SEGDEF recebe do seu Comandante de OM a autorização para fazer uso da força e, quando age, está fazendo-o em nome deste e da FAB."
+      },
+      {
+        "numero": 4,
+        "enunciado": "De acordo com o Art. 8º da ICA 125-9, por que toda necessidade do uso da força deverá ser analisada previamente pelo militar?",
+        "alternativas": {
+          "A": "Porque o simples emprego da força já pode causar dano físico, psicológico/emocional ou à imagem da pessoa ou do COMAER.",
+          "B": "Porque o uso da força sem autorização escrita gera nulidade imediata da prisão e responsabilidade civil da União.",
+          "C": "Porque todo emprego de força exige instauração obrigatória de Inquérito Policial Militar pela autoridade de dia.",
+          "D": "Porque a força somente pode ser aplicada após confirmação visual de porte de arma de fogo pelo ator hostil."
+        },
+        "gabarito": "A",
+        "explicacao": "Art. 8º destaca que o simples fato de usar a força já pode causar dano físico, psicológico/emocional ou até à imagem da pessoa ou do COMAER."
+      },
+      {
+        "numero": 5,
+        "enunciado": "Segundo o Art. 9º da ICA 125-9, o uso da força deve ser realizado somente depois de esgotadas três possibilidades prévias, se a situação assim permitir. Quais são exatamente essas três possibilidades?",
+        "alternativas": {
+          "A": "Dissuasão armada, contenção física e isolamento perimetral do ator hostil.",
+          "B": "Negociação, persuasão e/ou mediação junto ao suspeito ou transgressor.",
+          "C": "Verbalização enérgica, disparo de advertência e acionamento do reforço.",
+          "D": "Identificação funcional, solicitação de apoio tático e emprego de agente químico."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 9º: Todo uso da força deve ser realizado depois de esgotadas as possibilidades de negociação, persuasão e/ou mediação, se a situação assim permitir."
+      },
+      {
+        "numero": 6,
+        "enunciado": "Conforme o Art. 12 da ICA 125-9, qual órgão define a maneira diferenciada como os militares de SEGDEF são treinados, equipados e distribuídos para cada posto de serviço?",
+        "alternativas": {
+          "A": "A Divisão de Doutrina de Operações Terrestres (DDOT) do COMPREP.",
+          "B": "O Estado-Maior do Grupo de Segurança e Defesa (EM-GSD) da Guarnição.",
+          "C": "A Comissão de Segurança Orgânica e Defesa (CSOD) da Organização Militar.",
+          "D": "A Seção de Operações (SOP) em conjunto com o Oficial de Dia da OM."
+        },
+        "gabarito": "C",
+        "explicacao": "Art. 12: Os militares de serviço na atividade de SEGDEF são treinados, equipados e distribuídos de maneira diferenciada para cada posto, conforme definição da CSOD."
+      },
+      {
+        "numero": 7,
+        "enunciado": "De acordo com o Art. 13 da ICA 125-9, ao efetuar um disparo de arma de fogo mesmo com o único objetivo de dissuadir ou incapacitar, o que o militar assume tecnicamente?",
+        "alternativas": {
+          "A": "Assume o risco de transgressão disciplinar leve se não houver testemunhas oculares no posto.",
+          "B": "Assume a possibilidade de causar a morte de alguém, restringindo seu uso à legítima defesa contra ameaça iminente de morte ou grave ferimento.",
+          "C": "Assume a obrigação de realizar disparo de advertência para o alto antes de mirar em regiões não vitais.",
+          "D": "Assume o dever legal de neutralizar o oponente sob amparo do estrito cumprimento do dever legal."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 13: Sempre que um militar efetua um disparo com arma de fogo, ainda que apenas para dissuadir ou incapacitar, assume a possibilidade de causar a morte de alguém."
+      },
+      {
+        "numero": 8,
+        "enunciado": "No uso da força letal, o Art. 15 da ICA 125-9 estabelece uma ordem rigorosa de quatro prioridades de segurança. Qual alternativa apresenta essa ordem exata, da 1ª à 4ª prioridade?",
+        "alternativas": {
+          "A": "1ª segurança de terceiros; 2ª segurança do militar de SEGDEF; 3ª segurança de bens materiais; 4ª segurança do ator hostil.",
+          "B": "1ª segurança do militar de SEGDEF; 2ª segurança de bens materiais; 3ª segurança de terceiros; 4ª segurança do ator hostil.",
+          "C": "1ª segurança do militar de SEGDEF; 2ª segurança de terceiros; 3ª segurança do ator hostil; 4ª segurança de bens materiais.",
+          "D": "1ª segurança de terceiros; 2ª segurança do militar de SEGDEF; 3ª segurança do ator hostil; 4ª segurança de bens materiais."
+        },
+        "gabarito": "C",
+        "explicacao": "Art. 15: I - segurança do militar de SEGDEF; II - segurança de terceiros; III - segurança do ator hostil; e IV - segurança de bens materiais."
+      },
+      {
+        "numero": 9,
+        "enunciado": "Conforme o Art. 17 da ICA 125-9, por quais meios específicos os Oficiais de Segurança e Defesa e os Oficiais de Dia devem reforçar, respectivamente, as orientações relativas ao cumprimento da Instrução?",
+        "alternativas": {
+          "A": "Por meio de boletins internos e rondas inopinadas nos postos de sentinela.",
+          "B": "Por meio de instrução e briefings direcionados para a Equipe de Serviço.",
+          "C": "Por meio de ordens de missão e exercícios simulados de tiro real em estande.",
+          "D": "Por meio de normas padrão de ação e inspeções semanais de armamento."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 17: Os Oficiais de Segurança e Defesa e os Oficiais de Dia devem reforçar as orientações por meio, respectivamente, de instrução e briefings para a Equipe de Serviço."
+      },
+      {
+        "numero": 10,
+        "enunciado": "De acordo com o Art. 19 da ICA 125-9, a conduta de quaisquer militares da FAB deve ser orientada por essa Instrução na execução de quais três Ações de Força Aérea?",
+        "alternativas": {
+          "A": "Autodefesa de Superfície, Polícia da Aeronáutica e Segurança das Instalações.",
+          "B": "Garantia da Lei e da Ordem, Patrulhamento Ostensivo e Controle de Distúrbios.",
+          "C": "Defesa Aeroespacial, Medidas de Controle no Solo e Proteção de Autoridades.",
+          "D": "Polícia Judiciária Militar, Escolta Motorizada e Posto de Bloqueio de Vias."
+        },
+        "gabarito": "A",
+        "explicacao": "Art. 19: A ICA 125-9 orienta a conduta de quaisquer militares da FAB na execução de Ações de Força Aérea de Autodefesa de Superfície, Polícia da Aeronáutica e Segurança das Instalações."
+      },
+      {
+        "numero": 11,
+        "enunciado": "Sobre a excludente de ilicitude 'estado de necessidade' no serviço de SEGDEF (Art. 20 da ICA 125-9), qual hipótese excepcional admite o uso da força letal?",
+        "alternativas": {
+          "A": "Contra um invasor desarmado que tenta subtrair equipamento criptográfico de alto valor militar.",
+          "B": "Contra um animal solto que ameace diretamente a integridade física de uma pessoa.",
+          "C": "Contra um veículo em fuga que desobedece à ordem de parada em um posto de controle.",
+          "D": "Contra um transgressor que danifica deliberadamente aeronaves estacionadas no pátio operacional."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 20: Via de regra não cabe força letal contra pessoa baseada em estado de necessidade, porém identifica-se a possibilidade do seu uso contra um animal solto que ameace a integridade de uma pessoa."
+      },
+      {
+        "numero": 12,
+        "enunciado": "Segundo o Art. 21 da ICA 125-9, por que razão não cabe o uso da força letal contra uma pessoa no serviço de SEGDEF sob o fundamento do 'estrito cumprimento do dever legal'?",
+        "alternativas": {
+          "A": "Porque o dever legal de tirar uma vida, no Brasil, cabe apenas nos casos de conflitos armados.",
+          "B": "Porque tal excludente somente se aplica às forças policiais civis durante operações urbanas.",
+          "C": "Porque o Código Penal Militar revogou expressamente essa excludente para o serviço de guarda.",
+          "D": "Porque o dever legal exige autorização judicial prévia para qualquer emprego de arma de fogo."
+        },
+        "gabarito": "A",
+        "explicacao": "Art. 21: Não cabe uso de força letal contra pessoa baseada no estrito cumprimento do dever legal, pois o dever legal de tirar uma vida no Brasil cabe apenas nos casos de conflitos armados."
+      },
+      {
+        "numero": 13,
+        "enunciado": "De acordo com o Art. 23 da ICA 125-9, em qual situação a obediência a ordens superiores NÃO serve de justificativa para o uso da força pelo militar?",
+        "alternativas": {
+          "A": "Quando a ordem for transmitida via rádio sem confirmação escrita posterior no livro de partes.",
+          "B": "Quando o militar souber que o uso é manifestamente ilegal e tiver razoável oportunidade de recusar-se a cumpri-la.",
+          "C": "Quando o superior hierárquico não pertencer ao quadro de Infantaria ou à especialidade SGS.",
+          "D": "Quando o emprego da força ocorrer fora do perímetro interno da Organização Militar de origem."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 23: Conforme o Código Penal, a obediência a ordens superiores não justifica o uso da força quando o militar souber que é manifestamente ilegal e tiver razoável oportunidade de recusar-se."
+      },
+      {
+        "numero": 14,
+        "enunciado": "Conforme o Art. 25 da ICA 125-9, quais são os quatro princípios aplicáveis ao uso da força aos quais o militar deve responder antes de agir?",
+        "alternativas": {
+          "A": "Legalidade, Necessidade, Proporcionalidade e Conveniência.",
+          "B": "Legalidade, Moderação, Razoabilidade e Responsabilização.",
+          "C": "Necessidade, Adequação, Precaução e Seletividade.",
+          "D": "Oportunidade, Capacidade, Intenção e Proporcionalidade."
+        },
+        "gabarito": "A",
+        "explicacao": "Art. 25 elenca exatamente os quatro princípios: I - Legalidade; II - Necessidade; III - Proporcionalidade; IV - Conveniência."
+      },
+      {
+        "numero": 15,
+        "enunciado": "Nos termos do Art. 26 da ICA 125-9, caso ocorra um confronto prático entre o Princípio da Necessidade e o Princípio da Conveniência durante uma ocorrência de SEGDEF, qual deve prevalecer?",
+        "alternativas": {
+          "A": "Deve ser priorizada a Conveniência, suspendendo-se qualquer uso da força até evacuação do público.",
+          "B": "Deve ser priorizada a Necessidade, mantendo-se sempre presentes Legalidade, Necessidade e Proporcionalidade.",
+          "C": "Ambos devem ser suspensos até que o Oficial de Dia assuma a coordenação direta no local.",
+          "D": "Deve ser priorizada a Conveniência sempre que o suspeito estiver portando apenas arma branca."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 26: Os princípios da Legalidade, Necessidade e Proporcionalidade devem estar sempre presentes; havendo confronto entre Necessidade e Conveniência, prioriza-se a Necessidade."
+      },
+      {
+        "numero": 16,
+        "enunciado": "No Princípio da Proporcionalidade (Art. 25, III, da ICA 125-9), qual exemplo prático a norma apresenta para demonstrar que o princípio se restringe aos meios disponíveis ao militar?",
+        "alternativas": {
+          "A": "O uso de fuzil contra um ator hostil que tenta esfaquear uma sentinela que só possuía aquele meio para defesa.",
+          "B": "O uso de cassetete contra um suspeito armado de pistola que se recusa a soltar o armamento no chão.",
+          "C": "O uso de espargidor de pimenta contra um grupo de manifestantes que arremessa pedras contra a guarita.",
+          "D": "O uso de pistola contra um invasor desarmado que corre em direção ao muro externo para fugir da base."
+        },
+        "gabarito": "A",
+        "explicacao": "Art. 25, III: Em caso de ameaça à vida, torna-se proporcional o uso de um fuzil contra um ator hostil que tenta esfaquear uma sentinela, pois ela só possuía aquele meio."
+      },
+      {
+        "numero": 17,
+        "enunciado": "De acordo com o Art. 27 da ICA 125-9, quais são os três fatores que compõem o 'Triângulo da Força Letal'?",
+        "alternativas": {
+          "A": "Legalidade, Necessidade e Proporcionalidade.",
+          "B": "Intenção, Capacidade e Oportunidade.",
+          "C": "Agressão, Resistência e Vulnerabilidade.",
+          "D": "Meio, Modo e Momento da Agressão."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 27: Cada lado do Triângulo da Força Letal representa um fator indispensável: I - Intenção; II - Capacidade; e III - Oportunidade."
+      },
+      {
+        "numero": 18,
+        "enunciado": "No conceito de 'Capacidade' do Triângulo da Força Letal (Art. 27, II), o que a ICA 125-9 inclui expressamente além de armas ou ferramentas materiais?",
+        "alternativas": {
+          "A": "Inclui o histórico criminal prévio e o vínculo comprovado com facções criminosas.",
+          "B": "Inclui a força física e a habilidade com artes marciais possuídas pelo agressor.",
+          "C": "Inclui a vantagem numérica em áreas escuras e a posse de veículos automotores.",
+          "D": "Inclui o conhecimento técnico das rotinas de segurança e dos pontos sensíveis da OM."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 27, II: A capacidade se caracteriza quando o agente possui o meio ou ferramenta para causar o dano, o que inclui a força física e a habilidade com artes marciais."
+      },
+      {
+        "numero": 19,
+        "enunciado": "Segundo o exemplo do Art. 28 da ICA 125-9, um ator hostil em fuga dentro de um veículo portando arma de fogo NÃO justifica o disparo letal porque, naquele instante, falta-lhe qual elemento do Triângulo?",
+        "alternativas": {
+          "A": "Falta-lhe a Capacidade, pois está concentrado na condução do automóvel em alta velocidade.",
+          "B": "Falta-lhe a Oportunidade, pois o deslocamento do veículo impede a precisão de eventual disparo.",
+          "C": "Falta-lhe a Intenção, pois busca sua fuga ao invés da agressão contra alguém naquele momento.",
+          "D": "Falta-lhe a Conveniência, pois disparos em veículos em movimento colocam terceiros em perigo."
+        },
+        "gabarito": "C",
+        "explicacao": "Art. 28: O ator hostil em fuga com arma ou veículo possui Capacidade e Oportunidade, mas NÃO POSSUI A INTENÇÃO — salvo se apontar a arma para fora ou atirar."
+      },
+      {
+        "numero": 20,
+        "enunciado": "Conforme o Art. 30 da ICA 125-9, qual restrição categórica é imposta em relação ao uso de armas menos letais pelos militares em serviço?",
+        "alternativas": {
+          "A": "Devem ser empregadas apenas por graduados, sendo vedado seu uso por soldados no primeiro ano.",
+          "B": "Devem ser usadas por militares capacitados segundo parâmetros previstos, sendo vedado o emprego de itens particulares.",
+          "C": "Devem ser portadas apenas pela Equipe de Reação, sendo vedado seu uso em postos fixos de sentinela.",
+          "D": "Devem ser acionadas somente após autorização verbal direta do Oficial de Dia via rede rádio."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 30: O uso de armas menos letais deve ser realizado por militares capacitados e seguir os parâmetros previstos, sendo vedado o emprego de itens particulares em serviço."
+      },
+      {
+        "numero": 21,
+        "enunciado": "De acordo com o Art. 31, IV, da ICA 125-9, como funciona a progressão ou regressão entre os níveis de uso da força do modelo?",
+        "alternativas": {
+          "A": "Deve seguir rigorosamente a ordem linear crescente, proibindo-se saltar níveis intermediários.",
+          "B": "Não é obrigatoriamente linear, podendo evoluir da verbalização direto para força letal ou regredir em caso de colaboração.",
+          "C": "Permite saltar níveis apenas na escalada da força, exigindo regressão gradual passo a passo após a contenção.",
+          "D": "Exige esgotamento prévio de todos os meios menos letais antes de autorizar o saque da arma de fogo."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 31, IV: A seleção entre os níveis não será obrigatoriamente linear; pode evoluir da verbalização direto para força letal ou regredir de força não-letal para verbalização."
+      },
+      {
+        "numero": 22,
+        "enunciado": "Segundo o Art. 33 da ICA 125-9, onde deve estar obrigatoriamente afixado o modelo de uso proporcional da força além de constar em instruções e briefings de serviço?",
+        "alternativas": {
+          "A": "Em quadros de avisos nos alojamentos, locais de reunião, de treinamento e salas de aula.",
+          "B": "Exclusivamente no livro de ordens do Oficial de Dia e no verso dos cartões de identificação.",
+          "C": "Apenas nas guaritas externas, portões principais e viaturas caracterizadas da Polícia da Aeronáutica.",
+          "D": "No boletim ostensivo mensal da OM e nos murais da Seção de Investigação e Justiça."
+        },
+        "gabarito": "A",
+        "explicacao": "Art. 33: É obrigatória sua divulgação ostensiva em instruções, briefings e afixado em quadros de avisos nos alojamentos, locais de reunião, de treinamento e salas de aula."
+      },
+      {
+        "numero": 23,
+        "enunciado": "Conforme o Art. 36 da ICA 125-9, onde as CSOD devem fazer constar as Regras de Engajamento (RE) da OM, e onde podem ser definidas as RE diferenciadas para cada posto?",
+        "alternativas": {
+          "A": "Devem constar no Regimento Interno da OM; as diferenciadas são definidas nas Ordens de Missão.",
+          "B": "Devem constar no Plano de Segurança Orgânica e Defesa (PSOD); as diferenciadas podem estar nas NPA, se assim definido no PSOD.",
+          "C": "Devem constar no Plano de Operações Aeroespaciais; as diferenciadas são definidas nos briefings diários.",
+          "D": "Devem constar na NOSDE/ORG da unidade; as diferenciadas são definidas no Livro de Partes da Guarda."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 36: As CSOD devem fazê-las constar no PSOD da(s) OM; as RE diferenciadas para cada posto podem estar nas NPA, desde que assim definido nos PSOD."
+      },
+      {
+        "numero": 24,
+        "enunciado": "De acordo com os Arts. 37 e 38 da ICA 125-9, onde constam as Regras de Engajamento específicas na Força Aérea Componente (FAC) e nas Operações coordenadas pelo COMAE, respectivamente?",
+        "alternativas": {
+          "A": "Na FAC constam no PSOD da base desdobrada; no COMAE constam nas Normas Padrão de Ação (NPA).",
+          "B": "Na FAC constam no anexo de SEGDEF (baseadas nas ROE do Comando Combinado/Conjunto); no COMAE constam nos Planos de Operações Aeroespaciais e Ordens Operacionais.",
+          "C": "Na FAC constam no Plano de Chamada da unidade; no COMAE constam exclusivamente nas Diretrizes do EMAER.",
+          "D": "Na FAC constam na Ordem de Missão da EaPA; no COMAE constam no anexo de Inteligência da Operação."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 37 (FAC: baseadas nas ROE do Comando Combinado/Conjunto, no anexo de SEGDEF) e Art. 38 (COMAE: Planos de Operações Aeroespaciais e Ordens Operacionais)."
+      },
+      {
+        "numero": 25,
+        "enunciado": "Na situação de ameaça potencial (Art. 40, I, da ICA 125-9), qual é o comando verbal exato do 1º Passo e quantas vezes ele deve ser repetido se houver tempo disponível?",
+        "alternativas": {
+          "A": "'ALTO, POLÍCIA DA AERONÁUTICA! MÃOS PARA CIMA!', repetindo a ordem três vezes.",
+          "B": "'PARADO, FORÇA AÉREA! IDENTIFIQUE-SE!', repetindo a ordem duas vezes se houver tempo.",
+          "C": "'PARADO, ÁREA MILITAR! AFASTE-SE!', repetindo a ordem uma única vez antes de acionar reforço.",
+          "D": "'ÚLTIMO AVISO! PARADO, SENÃO ATIRO!', repetindo a ordem duas vezes em alto e bom tom."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 40, I (1º Passo): Comandar energicamente 'PARADO, FORÇA AÉREA! IDENTIFIQUE-SE!', repetir a ordem duas vezes, se houver tempo disponível."
+      },
+      {
+        "numero": 26,
+        "enunciado": "Ainda sobre o Art. 40 da ICA 125-9, em qual passo o militar pode apontar a arma e proferir 'ÚLTIMO AVISO! PARADO, SENÃO ATIRO!', e qual cuidado obrigatório acompanha esse alerta?",
+        "alternativas": {
+          "A": "No 2º Passo, levando imediatamente o dedo ao gatilho para reduzir o tempo de reação balística.",
+          "B": "No 3º Passo, com fim dissuasório, observando as próximas atitudes do suspeito antes de levar o dedo ao gatilho.",
+          "C": "No 4º Passo, após efetuar um disparo de advertência para o solo em área segura.",
+          "D": "No 1º Passo, simultaneamente ao acionamento do alarme sonoro e do pedido de reforço."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 40, III (3º Passo): O militar poderá apontar a arma e advertir 'ÚLTIMO AVISO! PARADO, SENÃO ATIRO!' (fim dissuasório; observar próximas atitudes antes de levar o dedo ao gatilho)."
+      },
+      {
+        "numero": 27,
+        "enunciado": "Segundo o Art. 41 da ICA 125-9, no cenário de ameaça potencial em que o suspeito avança desobedecendo às ordens, qual é a regra se a sentinela possuir armamento menos letal adequado à situação?",
+        "alternativas": {
+          "A": "Seu uso é facultativo, ficando a critério exclusivo da conveniência tática da sentinela.",
+          "B": "Deverá obrigatoriamente ser utilizado, desde que não exponha a sentinela a riscos desnecessários.",
+          "C": "Somente poderá ser utilizado após a chegada da Equipe de Reação ao posto de serviço.",
+          "D": "Não deverá ser utilizado se a arma de fogo principal já tiver sido carregada no 2º Passo."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 41: Caso a sentinela possua armamento menos letal e seja adequado à situação, este deverá obrigatoriamente ser utilizado, desde que não a exponha a riscos desnecessários."
+      },
+      {
+        "numero": 28,
+        "enunciado": "De acordo com o Art. 45 da ICA 125-9, se o suspeito fizer alto e cooperar, qual distância de afastamento da arma (1º Passo) e qual distância mínima de segurança da sentinela (3º Passo) são exigidas?",
+        "alternativas": {
+          "A": "Dois passos de afastamento da arma e dois passos de distância mínima da pessoa.",
+          "B": "Três passos de afastamento da arma e distância de segurança mínima de três passos da pessoa.",
+          "C": "Cinco passos de afastamento da arma e três passos de distância mínima da pessoa.",
+          "D": "Três passos de afastamento da arma e cinco passos de distância mínima da pessoa."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 45, I ('AFASTE-SE DELA TRÊS PASSOS!') e III (manter distância de segurança mínima de três passos da pessoa)."
+      },
+      {
+        "numero": 29,
+        "enunciado": "Nos termos do Art. 45, III e IV, da ICA 125-9, o que a sentinela NUNCA deverá fazer em relação ao suspeito cooperativo, e a quem compete a revista, identificação e condução ao Oficial de Dia?",
+        "alternativas": {
+          "A": "Nunca algemar sem testemunha civil; a revista compete ao Sargento de Dia após a rendição.",
+          "B": "Nunca realizar uma revista sem outro militar na segurança e não afastar-se de seu posto; a revista e condução cabem à Equipe de Reação ou outros militares que atendam à ocorrência.",
+          "C": "Nunca ordenar que o suspeito se deite no chão; a condução ao Oficial de Dia cabe à própria sentinela acompanhada de um cabo.",
+          "D": "Nunca recolher a arma do chão antes da perícia; a identificação cabe exclusivamente à Polícia Judiciária Militar."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 45, III e IV: NUNCA a sentinela deverá realizar revista sem outro militar na segurança; revista, identificação e condução ao OD são feitas pela Equipe de Reação ou outros militares; a sentinela não deve afastar-se de seu posto."
+      },
+      {
+        "numero": 30,
+        "enunciado": "Conforme o Art. 46 da ICA 125-9, quais duas providências devem ser tomadas o mais rápido possível quando uma pessoa for ferida ou presa durante a ação?",
+        "alternativas": {
+          "A": "Prestar assistência médica ao ferido e notificar os parentes ou amigos íntimos da pessoa ferida ou presa.",
+          "B": "Acionar a perícia criminal da Polícia Federal e comunicar formalmente a imprensa local.",
+          "C": "Lavrar o termo de resistência em três vias e recolher o armamento da sentinela para balística.",
+          "D": "Encaminhar o ferido ao médico de dia e aguardar 24 horas para notificar os familiares."
+        },
+        "gabarito": "A",
+        "explicacao": "Art. 46: Quando ferida, deve receber assistência médica o mais rápido possível; os parentes ou amigos íntimos da pessoa ferida ou presa devem ser notificados o mais rápido possível."
+      },
+      {
+        "numero": 31,
+        "enunciado": "De acordo com o Art. 47 da ICA 125-9, qual procedimento obrigatório deve ser observado após o militar ter carregado sua arma durante uma ocorrência?",
+        "alternativas": {
+          "A": "Efetuar sozinho o descarregamento imediato apontando para o solo arenoso próximo à guarita.",
+          "B": "Receber assistência de outro militar para efetuar a retirada do cartucho da câmara e retorno à situação de segurança.",
+          "C": "Manter o cartucho na câmara até o término do quarto de hora, entregando a arma carregada na sala de armas.",
+          "D": "Acionar o Oficial de Dia para que apenas um oficial realize a extração do cartucho na presença de testemunhas."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 47: Após ter carregado sua arma, o militar deverá receber assistência de outro militar para efetuar a retirada do cartucho da câmara e retorno à situação de segurança."
+      },
+      {
+        "numero": 32,
+        "enunciado": "Segundo o Art. 49 da ICA 125-9, qual exemplo concreto ilustra respectivamente a 'agressão atual' e a 'agressão iminente' na situação de ameaça real?",
+        "alternativas": {
+          "A": "Agressão atual: suspeito xingando a sentinela; agressão iminente: suspeito pulando o muro externo.",
+          "B": "Agressão atual: ator hostil efetuando disparos contra militar; agressão iminente: suspeito sacando arma de fogo ou indo agressivamente com faca na mão.",
+          "C": "Agressão atual: suspeito avançando com faca na mão; agressão iminente: suspeito parando a dez metros do posto.",
+          "D": "Agressão atual: veículo acelerando fora da base; agressão iminente: ator hostil já efetuando disparos."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 49: Agressão atual = ator hostil efetuando disparos contra militar; Agressão iminente = suspeito sacando arma de fogo ou indo na direção do militar de forma agressiva com faca na mão."
+      },
+      {
+        "numero": 33,
+        "enunciado": "De acordo com os Arts. 51 e 52 da ICA 125-9, para onde devem ser encaminhadas as sugestões de aperfeiçoamento da Instrução, e a quem serão submetidos os casos não previstos?",
+        "alternativas": {
+          "A": "Sugestões à DDOT do EMAER; casos não previstos ao Comandante da Aeronáutica.",
+          "B": "Sugestões à SPOT do COMPREP; casos não previstos à apreciação do Comandante de Preparo.",
+          "C": "Sugestões ao COMAE; casos não previstos à apreciação do Comandante da OM local.",
+          "D": "Sugestões à CSOD da Guarnição; casos não previstos ao Chefe do Estado-Maior do COMPREP."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 51: Sugestões encaminhadas à SPOT do COMPREP. Art. 52: Casos não previstos submetidos à apreciação do Comandante de Preparo."
+      },
+      {
+        "numero": 34,
+        "enunciado": "No Anexo II (Tabela de Níveis de Ameaça) da ICA 125-9, diante de atitude 'COOPERATIVA' (nível Presença Física), como deve ser mantido o armamento (pistola e fuzil)?",
+        "alternativas": {
+          "A": "Alimentado, destravado, não carregado, no coldre aberto (Pst) e em guarda baixa (Fz).",
+          "B": "Alimentado, travado, não carregado, no coldre fechado (Pst) e cruzado no peito (Fz).",
+          "C": "Desalimentado, travado, no coldre fechado (Pst) e em bandoleira às costas (Fz).",
+          "D": "Alimentado, travado, carregado, no coldre fechado (Pst) e cruzado no peito (Fz)."
+        },
+        "gabarito": "B",
+        "explicacao": "Anexo II (Cooperativa / Presença Física): manter o armamento alimentado, travado, não carregado e no coldre fechado (Pst) e cruzada no peito (Fz)."
+      },
+      {
+        "numero": 35,
+        "enunciado": "Conforme o Anexo II da ICA 125-9, no nível 'VERBALIZAÇÃO' (atitude Verbalmente Resistente), qual informação jurídica específica deve ser passada ao suspeito, e o que fazer se estiver em dupla ou mais militares?",
+        "alternativas": {
+          "A": "Informar que a resistência autoriza disparo imediato; em dupla, ambos devem aproximar-se para revista.",
+          "B": "Informar que desobedecer às ordens de sentinelas é crime; em dupla ou mais, isolar o local, impedir aglomerações e fazer segurança 360º da equipe e de quem verbaliza.",
+          "C": "Informar que o local é monitorado por câmeras; em dupla ou mais, um militar deve buscar algemas na guarda.",
+          "D": "Informar que será aplicada multa administrativa; em dupla ou mais, um militar deve fotografar o suspeito."
+        },
+        "gabarito": "B",
+        "explicacao": "Anexo II (Verbalização): informá-lo que desobedecer às ordens de sentinelas é crime; em dupla ou mais, isolar o local, impedir aglomerações e fazer segurança 360º."
+      },
+      {
+        "numero": 36,
+        "enunciado": "No Anexo II da ICA 125-9, no nível 'CONTROLE FÍSICO' (atitude Fisicamente Resistente), qual condição restritiva é imposta ao uso de algemas e bastão/cassetete, e qual regra rege o uso de vários militares para imobilizar?",
+        "alternativas": {
+          "A": "Algemas e cassetete podem ser usados sozinhos; na imobilização, todos devem manter a arma empunhada.",
+          "B": "Algemas e cassetete apenas se o reforço acionado já estiver presente; na imobilização, evitar militares armados e nunca utilizar militares empunhando armas.",
+          "C": "Algemas apenas após autorização do Oficial de Dia; na imobilização, apenas militares portando fuzil devem conter o agressor.",
+          "D": "Algemas e cassetete apenas após emprego de cão de guerra; na imobilização, limitar a no máximo dois militares armados."
+        },
+        "gabarito": "B",
+        "explicacao": "Anexo II (Controle Físico): usar algemas/cassetete para imobilização apenas se o reforço já estiver presente; usar vários militares evitando armados e NUNCA utilizando militares empunhando armas."
+      },
+      {
+        "numero": 37,
+        "enunciado": "Ainda no nível 'CONTROLE FÍSICO' do Anexo II da ICA 125-9, qual é a condição do armamento e qual é o papel específico do cão de guerra nesse nível em comparação ao nível 'USO DE FORÇA MENOS LETAL'?",
+        "alternativas": {
+          "A": "No Controle Físico: arma alimentada, destravada no coldre (arma longa em guarda baixa) e cão para dissuadir (ameaça); na Força Menos Letal: cão para subjugar (ataque).",
+          "B": "No Controle Físico: arma carregada em pronto baixo e cão para subjugar (ataque); na Força Menos Letal: cão apenas para faro perimetral.",
+          "C": "No Controle Físico: arma travada no coldre e proibido uso de cão; na Força Menos Letal: cão apenas para dissuadir sem soltura.",
+          "D": "No Controle Físico: arma alimentada, travada e cão para ataque; na Força Menos Letal: cão recuado para segurança da retaguarda."
+        },
+        "gabarito": "A",
+        "explicacao": "Anexo II: Controle Físico = arma alimentada, destravada no coldre (longa em guarda baixa) + cão para dissuadir (ameaça). Uso de Força Menos Letal = cão para subjugar (ataque)."
+      },
+      {
+        "numero": 38,
+        "enunciado": "No Anexo II da ICA 125-9, dentro do nível 'USO DE FORÇA MENOS LETAL' (atitude Agressiva com possibilidade de causar dano material ou físico), qual região corporal é indicada para disparo de munição de borracha e qual cuidado exige a arma de choque?",
+        "alternativas": {
+          "A": "Disparar munição de borracha no tórax; na arma de choque, atentar para superfícies metálicas próximas.",
+          "B": "Disparar munição de borracha nas pernas; na arma de choque, atentar para militares segurando o ator hostil.",
+          "C": "Disparar munição de borracha no quadril; na arma de choque, utilizá-la apenas em áreas abertas secas.",
+          "D": "Disparar munição de borracha nos braços; na arma de choque, disparar simultaneamente ao espargidor inflamável."
+        },
+        "gabarito": "B",
+        "explicacao": "Anexo II (Uso de Força Menos Letal): disparar munição de borracha nas pernas; empregar armas de choque atentando para militares segurando o ator hostil."
+      },
+      {
+        "numero": 39,
+        "enunciado": "Conforme o Anexo II da ICA 125-9, no nível 'USO DE FORÇA LETAL' (atitude Agressiva com possibilidade de causar morte), o que o militar deve fazer imediatamente após neutralizar o ator hostil?",
+        "alternativas": {
+          "A": "Realizar a revista pessoal minuciosa sozinho e recolher imediatamente o armamento do solo.",
+          "B": "Realizar ações para dirimir os efeitos do tiro e preservar a vida, além de aguardar a equipe de reforço para segurança do armamento.",
+          "C": "Retirar-se imediatamente do posto para apresentar-se ao Oficial de Dia e lavrar o Auto de Resistência.",
+          "D": "Descarregar sua arma individualmente no local e isolar a área em raio de cinquenta metros."
+        },
+        "gabarito": "B",
+        "explicacao": "Anexo II (Uso de Força Letal): atirar, se for o caso, em legítima defesa própria ou de terceiros e realizar ações para dirimir os efeitos do tiro e preservar a vida, após neutralizar o ator hostil; aguardar equipe de reforço para segurança do armamento."
+      },
+      {
+        "numero": 40,
+        "enunciado": "Segundo o Art. 16 da ICA 125-9, qual é a avaliação doutrinária acerca da OMISSÃO do militar no uso do nível de força adequado quando necessário e dentro dos preceitos legais?",
+        "alternativas": {
+          "A": "É considerada medida de prudência recomendável sempre que houver dúvida sobre a conveniência da ação.",
+          "B": "Também é maléfica e pode colocar em risco a vida do militar ou de terceiros, bem como o patrimônio e a imagem do COMAER.",
+          "C": "É tolerada pela doutrina de SEGDEF desde que o militar acione o reforço dentro de cinco minutos.",
+          "D": "Configura apenas falta administrativa leve, sem reflexos para a segurança da equipe ou para a imagem institucional."
+        },
+        "gabarito": "B",
+        "explicacao": "Art. 16: A omissão do uso do nível de força adequado, quando necessário e dentro dos preceitos legais, também é maléfica e pode colocar em risco a vida do militar ou de terceiros, o patrimônio e a imagem do COMAER."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "codigo": "PROVA 02",
+    "titulo": "ICA 125-9 — Uso Progressivo da Força (ESSD 2025)",
+    "pdfPath": "prova02.pdf",
+    "fileType": "pdf",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 3,
+    "codigo": "PROVA 03",
+    "titulo": "Garantia da Lei e da Ordem (GLO — EPA)",
+    "pdfPath": "prova03.ppt",
+    "fileType": "ppt",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 4,
+    "codigo": "PROVA 04",
+    "titulo": "NOSDE PRO 212 — Prevenção contra Atos Hostis",
+    "pdfPath": "prova04.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 5,
+    "codigo": "PROVA 05",
+    "titulo": "Policiamento Urbano",
+    "pdfPath": "prova05.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 6,
+    "codigo": "PROVA 06",
+    "titulo": "PBCV — Posto de Bloqueio e Controle de Vias (MCA 125-7)",
+    "pdfPath": "prova06.ppt",
+    "fileType": "ppt",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 7,
+    "codigo": "PROVA 07",
+    "titulo": "Organização e Emprego da Polícia da Aeronáutica",
+    "pdfPath": "prova07.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 8,
+    "codigo": "PROVA 08",
+    "titulo": "Patrulhamento Ostensivo",
+    "pdfPath": "prova08.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 9,
+    "codigo": "PROVA 09",
+    "titulo": "Medidas de Controle no Solo (MCS)",
+    "pdfPath": "prova09.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 10,
+    "codigo": "PROVA 10",
+    "titulo": "OCD — Operações de Controle de Distúrbios (MCA 125-3)",
+    "pdfPath": "prova10.pdf",
+    "fileType": "pdf",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 11,
+    "codigo": "PROVA 11",
+    "titulo": "Regimento Interno da Base Aérea de Anápolis (RICA 21-78)",
+    "pdfPath": "prova11.pdf",
+    "fileType": "pdf",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 12,
+    "codigo": "PROVA 12",
+    "titulo": "APH Tático — Atendimento Pré-Hospitalar Tático",
+    "pdfPath": "prova12.pdf",
+    "fileType": "pdf",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 13,
+    "codigo": "PROVA 13",
+    "titulo": "Controle de Trânsito",
+    "pdfPath": "prova13.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 14,
+    "codigo": "PROVA 14",
+    "titulo": "Escolta Motorizada (MCA 125-6/2019)",
+    "pdfPath": "prova14.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 15,
+    "codigo": "PROVA 15",
+    "titulo": "Instrução de Técnicas e Táticas Policiais (TTI / ITTP — EPA)",
+    "pdfPath": "prova15.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 16,
+    "codigo": "PROVA 16",
+    "titulo": "Legislações Aplicadas à Atividade de PA (EPA 2026)",
+    "pdfPath": "prova16.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 17,
+    "codigo": "PROVA 17",
+    "titulo": "Busca e Apreensão (MCA 125-21)",
+    "pdfPath": "prova17.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  },
+  {
+    "id": 18,
+    "codigo": "PROVA 18",
+    "titulo": "Abordagem e Revista de Pessoas e Veículos (EPA 2026)",
+    "pdfPath": "prova18.pptx",
+    "fileType": "pptx",
+    "totalQuestoes": 40,
+    "questoes": []
+  }
+];
+
+    const STORAGE_KEY_PROGRESS = "central_estudos_progresso_v2";
+    const STORAGE_KEY_CUSTOM_Q = "central_estudos_questoes_custom_v2";
+    const STORAGE_KEY_ACCESS   = "central_estudos_acessos_v2";
+
+    let estadoAtual = {
+      provaId: null,
+      aba: "pdf",
+      pdfPage: 1,
+      pdfZoom: 100,
+      blobUrls: {},
+      selecionada: null,
+      modoRevisao: false
+    };
+
+    // =========================================================================
+    // 2. PERSISTÊNCIA (LocalStorage)
+    // =========================================================================
+    function lerJsonStorage(chave, fallback) {
+      try {
+        const raw = localStorage.getItem(chave);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function salvarJsonStorage(chave, dados) {
+      localStorage.setItem(chave, JSON.stringify(dados));
+    }
+
+    function obterProgressoProva(id) {
+      const todos = lerJsonStorage(STORAGE_KEY_PROGRESS, {});
+      if (!todos[id]) {
+        todos[id] = { indiceAtual: 0, respostas: {}, concluido: false };
+      }
+      return todos[id];
+    }
+    function salvarProgressoProva(id, prog) {
+      const todos = lerJsonStorage(STORAGE_KEY_PROGRESS, {});
+      todos[id] = prog;
+      salvarJsonStorage(STORAGE_KEY_PROGRESS, todos);
+      atualizarResumoGlobal();
+    }
+
+    function registrarAcessoProva(id) {
+      const acessos = lerJsonStorage(STORAGE_KEY_ACCESS, {});
+      acessos[id] = (acessos[id] || 0) + 1;
+      salvarJsonStorage(STORAGE_KEY_ACCESS, acessos);
+    }
+
+    function obterQuestoesProva(prova) {
+      const custom = lerJsonStorage(STORAGE_KEY_CUSTOM_Q, {});
+      if (custom[prova.id] && Array.isArray(custom[prova.id]) && custom[prova.id].length > 0) {
+        return custom[prova.id];
+      }
+      return prova.questoes || [];
+    }
+
+    // =========================================================================
+    // 3. NAVEGAÇÃO E HOME
+    // =========================================================================
+    function navegarInicio() {
+      document.getElementById("viewHome").classList.remove("hidden");
+      document.getElementById("viewProva").classList.add("hidden");
+      document.getElementById("viewAdmin").classList.add("hidden");
+      estadoAtual.provaId = null;
+      renderizarHome();
+      atualizarResumoGlobal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function atualizarResumoGlobal() {
+      const todos = lerJsonStorage(STORAGE_KEY_PROGRESS, {});
+      let respondidas = 0, acertos = 0;
+      PROVAS_CONFIG.forEach(p => {
+        const pr = todos[p.id];
+        if (!pr || !pr.respostas) return;
+        const qs = obterQuestoesProva(p);
+        Object.keys(pr.respostas).forEach(num => {
+          respondidas++;
+          const q = qs.find(x => String(x.numero) === String(num));
+          if (q && pr.respostas[num] === q.gabarito) acertos++;
+        });
+      });
+      document.getElementById("globalProgressText").textContent = `${respondidas} / 720`;
+      document.getElementById("heroRespondidas").textContent = respondidas;
+      const pct = respondidas > 0 ? Math.round((acertos / respondidas) * 100) : 0;
+      document.getElementById("heroAproveitamento").textContent = `${pct}%`;
+    }
+
+    function renderizarHome() {
+      const grid = document.getElementById("gridProvas");
+      grid.innerHTML = "";
+      PROVAS_CONFIG.forEach(p => {
+        const prog = obterProgressoProva(p.id);
+        const qs = obterQuestoesProva(p);
+        const respCount = Object.keys(prog.respostas || {}).length;
+        const pct = Math.min(100, Math.round((respCount / p.totalQuestoes) * 100));
+        const isPdf = p.fileType === "pdf";
+
+        const card = document.createElement("article");
+        card.className = "prova-card";
+        card.onclick = () => abrirProva(p.id);
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="badge-code">${p.codigo}</span>
+            <span class="badge-type ${isPdf ? '' : 'ppt'}">${p.fileType.toUpperCase()}</span>
+          </div>
+          <div class="card-title">${p.titulo}</div>
+          <div>
+            <div class="card-meta">
+              <span>${p.totalQuestoes} questões ${qs.length > 0 ? '• Quiz pronto' : '• Aguardando JSON'}</span>
+              <strong>${respCount}/${p.totalQuestoes} (${pct}%)</strong>
+            </div>
+            <div class="progress-bar" style="margin-top:6px;">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag">Arquivo: ${p.pdfPath}</span>
+            <span class="card-tag">Quiz Interativo</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 4. ÁREA INDIVIDUAL DA PROVA
+    // =========================================================================
+    function abrirProva(id) {
+      const prova = PROVAS_CONFIG.find(p => p.id === id);
+      if (!prova) return;
+      estadoAtual.provaId = id;
+      estadoAtual.pdfPage = 1;
+      estadoAtual.pdfZoom = 100;
+      estadoAtual.selecionada = null;
+      estadoAtual.modoRevisao = false;
+      registrarAcessoProva(id);
+
+      document.getElementById("detalheCodigo").textContent = prova.codigo;
+      document.getElementById("detalheTitulo").textContent = prova.titulo;
+      document.getElementById("viewHome").classList.add("hidden");
+      document.getElementById("viewAdmin").classList.add("hidden");
+      document.getElementById("viewProva").classList.remove("hidden");
+
+      trocarAba("pdf");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function trocarAba(aba) {
+      estadoAtual.aba = aba;
+      document.getElementById("tabBtnPdf").classList.toggle("active", aba === "pdf");
+      document.getElementById("tabBtnQuiz").classList.toggle("active", aba === "quiz");
+      document.getElementById("abaPdf").classList.toggle("hidden", aba !== "pdf");
+      document.getElementById("abaQuiz").classList.toggle("hidden", aba !== "quiz");
+      if (aba === "pdf") renderizarVisualizadorMaterial();
+      else renderizarQuiz();
+    }
+
+    // =========================================================================
+    // 5. VISUALIZADOR DE PDF / PPTX
+    // =========================================================================
+    function renderizarVisualizadorMaterial() {
+      const prova = PROVAS_CONFIG.find(p => p.id === estadoAtual.provaId);
+      if (!prova) return;
+
+      const wrap = document.getElementById("pdfFrameWrap");
+      const customBlob = estadoAtual.blobUrls[prova.id];
+      const activeUrl = customBlob || prova.pdfPath;
+      const isPdf = Boolean(customBlob) || prova.fileType === "pdf";
+
+      document.getElementById("pdfPathLabel").textContent = customBlob ? "PDF carregado localmente" : prova.pdfPath;
+      document.getElementById("btnAbrirAba").href = activeUrl;
+      document.getElementById("btnBaixarPdf").href = activeUrl;
+      document.getElementById("btnBaixarPdf").setAttribute("download", prova.pdfPath);
+      document.getElementById("pdfPageInput").value = estadoAtual.pdfPage;
+      document.getElementById("pdfZoomLabel").textContent = `${estadoAtual.pdfZoom}%`;
+
+      document.getElementById("pdfNavGroup").style.display = isPdf ? "flex" : "none";
+      document.getElementById("pdfZoomGroup").style.display = isPdf ? "flex" : "none";
+
+      if (isPdf) {
+        document.getElementById("pdfStatusBadge").textContent = "Visualização PDF nativa";
+        const src = `${activeUrl}#page=${estadoAtual.pdfPage}&zoom=${estadoAtual.pdfZoom}`;
+        wrap.innerHTML = `<iframe class="pdf-iframe" src="${src}" title="${prova.titulo}"></iframe>`;
+      } else {
+        const isOnline = location.protocol === "http:" || location.protocol === "https:";
+        if (isOnline) {
+          const fullUrl = new URL(prova.pdfPath, window.location.href).href;
+          const officeEmbed = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fullUrl)}`;
+          document.getElementById("pdfStatusBadge").textContent = "Visualizador Office Online (PPT/PPTX)";
+          wrap.innerHTML = `<iframe class="pdf-iframe" src="${officeEmbed}" title="${prova.titulo}"></iframe>`;
+        } else {
+          document.getElementById("pdfStatusBadge").textContent = "Apresentação PowerPoint local";
+          wrap.innerHTML = `
+            <div class="ppt-notice">
+              <h3>Arquivo PowerPoint (${prova.pdfPath})</h3>
+              <p>Navegadores não exibem arquivos <strong>.ppt/.pptx</strong> diretamente quando abertos de uma pasta local. Você pode abrir/baixar a apresentação agora, publicar a pasta no GitHub Pages (onde o visualizador online abre automaticamente) ou carregar uma versão convertida em PDF.</p>
+              <div class="ppt-actions">
+                <a class="btn btn-primary" href="${prova.pdfPath}" download="${prova.pdfPath}">Abrir / Baixar ${prova.pdfPath}</a>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function mudarPaginaPdf(delta) {
+      estadoAtual.pdfPage = Math.max(1, estadoAtual.pdfPage + delta);
+      renderizarVisualizadorMaterial();
+    }
+    function irParaPaginaPdf(val) {
+      const n = parseInt(val, 10);
+      estadoAtual.pdfPage = isNaN(n) || n < 1 ? 1 : n;
+      renderizarVisualizadorMaterial();
+    }
+    function ajustarZoom(delta) {
+      estadoAtual.pdfZoom = Math.min(200, Math.max(50, estadoAtual.pdfZoom + delta));
+      renderizarVisualizadorMaterial();
+    }
+    function resetarZoom() {
+      estadoAtual.pdfZoom = 100;
+      renderizarVisualizadorMaterial();
+    }
+    function carregarPdfLocal(ev) {
+      const file = ev.target.files[0];
+      if (!file || !estadoAtual.provaId) return;
+      if (estadoAtual.blobUrls[estadoAtual.provaId]) {
+        URL.revokeObjectURL(estadoAtual.blobUrls[estadoAtual.provaId]);
+      }
+      estadoAtual.blobUrls[estadoAtual.provaId] = URL.createObjectURL(file);
+      estadoAtual.pdfPage = 1;
+      renderizarVisualizadorMaterial();
+    }
+
+    // =========================================================================
+    // 6. QUIZ INTERATIVO (40 QUESTÕES)
+    // =========================================================================
+    function renderizarQuiz() {
+      const container = document.getElementById("abaQuiz");
+      const prova = PROVAS_CONFIG.find(p => p.id === estadoAtual.provaId);
+      const questoes = obterQuestoesProva(prova);
+
+      if (!questoes || questoes.length === 0) {
+        container.innerHTML = `
+          <div class="panel import-box">
+            <h3 style="color:var(--navy-900);margin-bottom:8px;">Quiz da ${prova.codigo} preparado para receber as 40 questões</h3>
+            <p style="color:var(--text-600);font-size:0.92rem;">Cole abaixo o bloco JSON com as 40 questões desta prova para ativar o simulado imediatamente no seu navegador.</p>
+            <textarea id="inlineJsonInput" class="import-textarea" placeholder='[{"numero":1,"enunciado":"...","alternativas":{"A":"...","B":"...","C":"...","D":"..."},"gabarito":"A","explicacao":"..."}]'></textarea>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="importarJsonInline()">Carregar Questões nesta Prova</button>
+              <span id="inlineImportMsg" style="font-size:0.86rem;font-weight:700;"></span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const prog = obterProgressoProva(prova.id);
+      if (estadoAtual.modoRevisao || (prog.concluido && Object.keys(prog.respostas).length >= questoes.length)) {
+        renderizarResultadoFinal(container, prova, questoes, prog);
+        return;
+      }
+
+      const idx = Math.min(Math.max(0, prog.indiceAtual || 0), questoes.length - 1);
+      const q = questoes[idx];
+      const respostaSalva = prog.respostas[q.numero] || null;
+
+      let acertos = 0, erros = 0;
+      questoes.forEach(item => {
+        const r = prog.respostas[item.numero];
+        if (!r) return;
+        if (r === item.gabarito) acertos++;
+        else erros++;
+      });
+
+      const letras = ["A", "B", "C", "D"];
+      let opcoesHtml = "";
+      letras.forEach(L => {
+        if (!q.alternativas[L]) return;
+        let cls = "option-btn";
+        if (respostaSalva) {
+          if (L === q.gabarito) cls += " correct";
+          else if (L === respostaSalva) cls += " wrong";
+        } else if (estadoAtual.selecionada === L) {
+          cls += " selected";
+        }
+        opcoesHtml += `
+          <button class="${cls}" ${respostaSalva ? "disabled" : ""} onclick="selecionarAlternativa('${L}')">
+            <span class="opt-letter">${L}</span>
+            <span>${q.alternativas[L]}</span>
+          </button>
+        `;
+      });
+
+      let feedbackHtml = "";
+      if (respostaSalva) {
+        const acertou = respostaSalva === q.gabarito;
+        feedbackHtml = `
+          <div class="feedback-box ${acertou ? 'ok' : 'err'}">
+            <div class="feedback-title">${acertou ? 'Resposta correta!' : `Resposta incorreta. Alternativa correta: ${q.gabarito}.`}</div>
+            ${q.explicacao ? `<div>${q.explicacao}</div>` : ''}
+          </div>
+        `;
+      }
+
+      let mapaHtml = "";
+      questoes.forEach((item, i) => {
+        const r = prog.respostas[item.numero];
+        let cls = "map-item";
+        if (i === idx) cls += " current";
+        if (r) cls += (r === item.gabarito ? " ok" : " err");
+        mapaHtml += `<button class="${cls}" onclick="irParaQuestao(${i})">${item.numero}</button>`;
+      });
+
+      const todasRespondidas = Object.keys(prog.respostas).length >= questoes.length;
+
+      container.innerHTML = `
+        <div class="quiz-layout">
+          <div class="quiz-card">
+            <div class="quiz-header">
+              <div class="q-counter">QUESTÃO ${idx + 1} DE ${questoes.length}</div>
+              <div class="score-badges">
+                <span class="score-badge ok">Acertos: ${acertos}</span>
+                <span class="score-badge err">Erros: ${erros}</span>
+              </div>
+            </div>
+            <div class="question-text">${q.enunciado}</div>
+            <div class="options-list">${opcoesHtml}</div>
+            ${feedbackHtml}
+            <div class="quiz-footer">
+              <button class="btn btn-outline" ${idx === 0 ? 'disabled' : ''} onclick="irParaQuestao(${idx - 1})">← Anterior</button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                ${!respostaSalva ? `<button class="btn btn-cyan btn-lg" ${!estadoAtual.selecionada ? 'disabled' : ''} onclick="confirmarResposta()">RESPONDER</button>` : ''}
+                ${respostaSalva && idx < questoes.length - 1 ? `<button class="btn btn-primary btn-lg" onclick="irParaQuestao(${idx + 1})">PRÓXIMA QUESTÃO →</button>` : ''}
+                ${todasRespondidas ? `<button class="btn btn-primary btn-lg" onclick="finalizarQuiz()">VER RESULTADO FINAL</button>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <aside class="map-card">
+            <div class="map-title">Mapa das Questões (${Object.keys(prog.respostas).length}/${questoes.length})</div>
+            <div class="map-grid">${mapaHtml}</div>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="confirmarReiniciarProva()">Reiniciar esta Prova</button>
+          </aside>
+        </div>
+      `;
+    }
+
+    function selecionarAlternativa(letra) {
+      estadoAtual.selecionada = letra;
+      renderizarQuiz();
+    }
+
+    function confirmarResposta() {
+      if (!estadoAtual.selecionada) return;
+      const prova = PROVAS_CONFIG.find(p => p.id === estadoAtual.provaId);
+      const questoes = obterQuestoesProva(prova);
+      const prog = obterProgressoProva(prova.id);
+      const q = questoes[prog.indiceAtual || 0];
+      prog.respostas[q.numero] = estadoAtual.selecionada;
+      if (Object.keys(prog.respostas).length >= questoes.length) {
+        prog.concluido = true;
+      }
+      estadoAtual.selecionada = null;
+      salvarProgressoProva(prova.id, prog);
+      renderizarQuiz();
+    }
+
+    function irParaQuestao(novoIndice) {
+      const prog = obterProgressoProva(estadoAtual.provaId);
+      prog.indiceAtual = novoIndice;
+      estadoAtual.selecionada = null;
+      estadoAtual.modoRevisao = false;
+      salvarProgressoProva(estadoAtual.provaId, prog);
+      renderizarQuiz();
+    }
+
+    function finalizarQuiz() {
+      const prog = obterProgressoProva(estadoAtual.provaId);
+      prog.concluido = true;
+      estadoAtual.modoRevisao = true;
+      salvarProgressoProva(estadoAtual.provaId, prog);
+      renderizarQuiz();
+    }
+
+    function renderizarResultadoFinal(container, prova, questoes, prog) {
+      let acertos = 0, erros = 0;
+      questoes.forEach(q => {
+        const r = prog.respostas[q.numero];
+        if (r === q.gabarito) acertos++;
+        else erros++;
+      });
+      const pct = Math.round((acertos / questoes.length) * 100);
+
+      let revisaoHtml = "";
+      questoes.forEach(q => {
+        const r = prog.respostas[q.numero] || "Não respondida";
+        const ok = r === q.gabarito;
+        revisaoHtml += `
+          <div class="review-item ${ok ? 'ok' : 'err'}">
+            <div style="font-weight:700;margin-bottom:6px;color:var(--navy-900);">Questão ${q.numero}: ${q.enunciado}</div>
+            <div style="font-size:0.88rem;margin-bottom:4px;">
+              Sua resposta: <strong>${r}</strong> | Gabarito: <strong style="color:var(--success);">${q.gabarito}</strong> — ${q.alternativas[q.gabarito] || ''}
+            </div>
+            ${q.explicacao ? `<div style="font-size:0.84rem;color:var(--text-600);">${q.explicacao}</div>` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <h3 style="font-size:1.3rem;color:var(--navy-900);">Resultado Final — ${prova.codigo}</h3>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-outline btn-sm" onclick="irParaQuestao(0)">Voltar às Questões</button>
+              <button class="btn btn-primary btn-sm" onclick="confirmarReiniciarProva()">Refazer Prova</button>
+            </div>
+          </div>
+          <div class="result-grid">
+            <div class="result-box"><div class="big">${acertos}/${questoes.length}</div><div class="sub">Pontuação Final</div></div>
+            <div class="result-box"><div class="big" style="color:var(--success);">${acertos}</div><div class="sub">Acertos</div></div>
+            <div class="result-box"><div class="big" style="color:var(--danger);">${erros}</div><div class="sub">Erros</div></div>
+            <div class="result-box"><div class="big" style="color:var(--cyan-600);">${pct}%</div><div class="sub">Aproveitamento</div></div>
+          </div>
+          <h4 style="margin-bottom:14px;color:var(--navy-900);">Revisão das Questões Respondidas</h4>
+          ${revisaoHtml}
+        </div>
+      `;
+    }
+
+    function importarJsonInline() {
+      const txt = document.getElementById("inlineJsonInput").value.trim();
+      const msg = document.getElementById("inlineImportMsg");
+      try {
+        const arr = JSON.parse(txt);
+        if (!Array.isArray(arr) || arr.length === 0) throw new Error("Envie um array JSON válido.");
+        const custom = lerJsonStorage(STORAGE_KEY_CUSTOM_Q, {});
+        custom[estadoAtual.provaId] = arr;
+        salvarJsonStorage(STORAGE_KEY_CUSTOM_Q, custom);
+        msg.style.color = "var(--success)";
+        msg.textContent = `${arr.length} questões carregadas com sucesso!`;
+        setTimeout(() => renderizarQuiz(), 350);
+      } catch (e) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "Erro no JSON: " + e.message;
+      }
+    }
+
+    // =========================================================================
+    // 7. PAINEL ADMINISTRATIVO
+    // =========================================================================
+    function abrirAdmin() {
+      abrirModal(
+        "Acesso ao Painel Administrativo",
+        "Estrutura demonstrativa local. Senha padrão: admin123",
+        `<input type="password" id="adminPassInput" placeholder="Digite a senha (admin123)" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:16px;" />`,
+        () => {
+          const val = document.getElementById("adminPassInput").value;
+          if (val !== "admin123") { alert("Senha incorreta. Use: admin123"); return; }
+          fecharModal();
+          mostrarViewAdmin();
+        }
+      );
+    }
+
+    function mostrarViewAdmin() {
+      document.getElementById("viewHome").classList.add("hidden");
+      document.getElementById("viewProva").classList.add("hidden");
+      document.getElementById("viewAdmin").classList.remove("hidden");
+
+      const todos = lerJsonStorage(STORAGE_KEY_PROGRESS, {});
+      const acessos = lerJsonStorage(STORAGE_KEY_ACCESS, {});
+      let totalResp = 0, provasAcess = 0;
+
+      const sel = document.getElementById("adminProvaSelect");
+      sel.innerHTML = "";
+      let rows = "";
+
+      PROVAS_CONFIG.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.codigo} — ${p.titulo}`;
+        sel.appendChild(opt);
+
+        const pr = todos[p.id] || { respostas: {} };
+        const qs = obterQuestoesProva(p);
+        const resp = Object.keys(pr.respostas || {}).length;
+        totalResp += resp;
+        const ac = acessos[p.id] || 0;
+        if (ac > 0) provasAcess++;
+        let ok = 0;
+        Object.keys(pr.respostas || {}).forEach(n => {
+          const q = qs.find(x => String(x.numero) === String(n));
+          if (q && pr.respostas[n] === q.gabarito) ok++;
+        });
+        rows += `
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px;font-weight:700;">${p.codigo}</td>
+            <td style="padding:10px;">${p.titulo}</td>
+            <td style="padding:10px;"><code>${p.pdfPath}</code></td>
+            <td style="padding:10px;text-align:center;">${qs.length}</td>
+            <td style="padding:10px;text-align:center;">${resp}</td>
+            <td style="padding:10px;text-align:center;color:var(--success);font-weight:700;">${ok}</td>
+            <td style="padding:10px;text-align:center;">${ac}</td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("adminTotalResp").textContent = totalResp;
+      document.getElementById("adminProvasAcessadas").textContent = `${provasAcess} / 18`;
+      document.getElementById("adminTabelaProvas").innerHTML = `
+        <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+          <thead>
+            <tr style="background:var(--bg);text-align:left;">
+              <th style="padding:10px;">Prova</th>
+              <th style="padding:10px;">Matéria</th>
+              <th style="padding:10px;">Arquivo</th>
+              <th style="padding:10px;text-align:center;">Questões</th>
+              <th style="padding:10px;text-align:center;">Respondidas</th>
+              <th style="padding:10px;text-align:center;">Acertos</th>
+              <th style="padding:10px;text-align:center;">Acessos</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function importarJsonAdmin() {
+      const id = parseInt(document.getElementById("adminProvaSelect").value, 10);
+      const txt = document.getElementById("adminJsonInput").value.trim();
+      const msg = document.getElementById("adminImportMsg");
+      try {
+        const arr = JSON.parse(txt);
+        if (!Array.isArray(arr) || arr.length === 0) throw new Error("JSON deve ser um array de questões.");
+        const custom = lerJsonStorage(STORAGE_KEY_CUSTOM_Q, {});
+        custom[id] = arr;
+        salvarJsonStorage(STORAGE_KEY_CUSTOM_Q, custom);
+        msg.style.color = "var(--success)";
+        msg.textContent = `Salvo! ${arr.length} questões vinculadas à PROVA ${String(id).padStart(2,'0')}.`;
+        mostrarViewAdmin();
+      } catch (e) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "Erro: " + e.message;
+      }
+    }
+
+    // =========================================================================
+    // 8. MODAIS DE CONFIRMAÇÃO
+    // =========================================================================
+    function abrirModal(titulo, msg, extraHtml, onConfirm) {
+      document.getElementById("modalTitle").textContent = titulo;
+      document.getElementById("modalMsg").textContent = msg;
+      document.getElementById("modalExtra").innerHTML = extraHtml || "";
+      document.getElementById("modalConfirmBtn").onclick = onConfirm;
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+    }
+    function fecharModal() {
+      document.getElementById("modalBackdrop").classList.add("hidden");
+    }
+    function confirmarReiniciarProva() {
+      abrirModal(
+        "Reiniciar Prova",
+        "Deseja apagar suas respostas salvas desta prova e recomeçar da questão 1?",
+        "",
+        () => {
+          salvarProgressoProva(estadoAtual.provaId, { indiceAtual: 0, respostas: {}, concluido: false });
+          estadoAtual.selecionada = null;
+          estadoAtual.modoRevisao = false;
+          fecharModal();
+          renderizarQuiz();
+        }
+      );
+    }
+    function confirmarLimparTudo() {
+      abrirModal(
+        "Limpar Todo o Progresso Local",
+        "Isso apagará todas as respostas e estatísticas salvas no LocalStorage deste navegador.",
+        "",
+        () => {
+          localStorage.removeItem(STORAGE_KEY_PROGRESS);
+          localStorage.removeItem(STORAGE_KEY_ACCESS);
+          fecharModal();
+          mostrarViewAdmin();
+          atualizarResumoGlobal();
+        }
+      );
+    }
+
+    // Inicialização
+    renderizarHome();
+    atualizarResumoGlobal();
+  </script>
+</body>
+</html>
